@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gridwright"
+version = "1.0.0"
+description = "Zero-dependency pure-Python library and CLI for off-grid solar, battery bank, inverter, generator, wire gauge, and voltage drop sizing."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = []
+authors = [
+  {name = "GridWright (Known by One, LLC)", email = "contact@gridwright.com"}
+]
+keywords = [
+  "solar",
+  "off-grid",
+  "battery",
+  "lifepo4",
+  "peukert",
+  "inverter",
+  "generator",
+  "wire-gauge",
+  "voltage-drop",
+  "awg",
+  "iec-60228",
+  "nec",
+  "electrical-engineering",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://gridwright.com/"
+Documentation = "https://gridwright.com/guides/complete-off-grid-solar-guide"
+Repository = "https://github.com/TaroSchenker/gridwright"
+
+[project.scripts]
+gridwright = "gridwright.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
