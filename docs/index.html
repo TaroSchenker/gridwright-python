@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12V DC wire gauge chart and voltage drop reference | gridwright for Python</title>
+<meta name="description" content="12V DC copper wire gauge table for 10 to 150 A and 5 to 30 ft one-way runs at 3% voltage drop, with the formula, the Python and command-line versions and a printable PDF chart.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://taroschenker.github.io/gridwright-python/">
+<style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem;color:#1c2321;background:#fff}
+h1{font-size:1.8rem;line-height:1.25}h2{font-size:1.25rem;margin-top:2.2rem}a{color:#0b5a48}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #c5cdca;padding:.45rem .6rem;text-align:left;white-space:nowrap}
+thead th{background:#eef3f1}caption{text-align:left;padding-bottom:.5rem}
+pre{background:#f3f5f4;padding:.9rem;overflow-x:auto;font-size:.88rem}.note{border:1px solid #b58a2a;padding:.2rem 1rem;background:#fdf8ea}
+</style>
+</head>
+<body>
+<main>
+<h1>12V DC wire gauge chart and voltage drop reference</h1>
+<p>Copper wire sizes for 12-volt battery, solar and RV circuits, calculated with the open-source <a href="https://github.com/TaroSchenker/gridwright-python">gridwright Python library</a>. Distances are one way, from the battery to the load. The calculation doubles them for the return wire.</p>
+
+<h2>Wire size by load and distance</h2>
+<div class="scroll"><table>
+<caption>Smallest copper AWG at 12 V DC with no more than 3% voltage drop (0.36 V), bundled cable</caption>
+<thead><tr><th scope="col">Load</th><th scope="col">5 ft</th><th scope="col">10 ft</th><th scope="col">15 ft</th><th scope="col">20 ft</th><th scope="col">30 ft</th></tr></thead>
+<tbody>
+<tr><th scope="row">10 A</th><td>14</td><td>10</td><td>8</td><td>8</td><td>6</td></tr>
+<tr><th scope="row">20 A</th><td>10</td><td>8</td><td>6</td><td>4</td><td>3</td></tr>
+<tr><th scope="row">30 A</th><td>8</td><td>6</td><td>4</td><td>3</td><td>2</td></tr>
+<tr><th scope="row">50 A</th><td>6</td><td>4</td><td>2</td><td>1</td><td>2/0</td></tr>
+<tr><th scope="row">100 A</th><td>1*</td><td>1</td><td>2/0</td><td>3/0</td><td>over 4/0</td></tr>
+<tr><th scope="row">150 A</th><td>3/0*</td><td>3/0*</td><td>3/0</td><td>over 4/0</td><td>over 4/0</td></tr>
+</tbody></table></div>
+<p>* Set by the current the wire can carry, not by voltage drop. &ldquo;Over 4/0&rdquo; means no single cable up to 4/0 AWG is enough: shorten the run, use parallel cables or move to 24 V or 48 V.</p>
+<p>The table uses copper resistance at 75&nbsp;&deg;C (NEC Chapter 9, Table 8) and requires a 75&nbsp;&deg;C bundled ampacity of at least 125% of the load.</p>
+
+<h2>Formula</h2>
+<pre>voltage drop (V) = 2 &times; one-way feet &times; amps &times; ohms per 1,000 ft &divide; 1,000</pre>
+<p>Example: 20 A over 10 ft of 8 AWG copper (0.764 ohms per 1,000 ft) drops 2 &times; 10 &times; 20 &times; 0.764 &divide; 1,000 = 0.31 V, which is 2.5% of 12 V.</p>
+
+<h2>Printable PDF chart</h2>
+<p><a href="https://heyzine.com/flip-book/pdf/5cb9b0c3ebc8975f744c5b875633d164c7d8fbf9.pdf">Off-grid 12V/24V wire gauge, voltage drop and inverter sizing chart (PDF, 2 pages)</a>. It also covers amp-hours to watt-hours, usable energy in a 100Ah battery by chemistry, and running and starting watts for common appliances.</p>
+<div class="note">
+<p><strong>Use the table above for wire sizes.</strong> The PDF&rsquo;s wire table uses copper resistance at 20&nbsp;&deg;C and checks voltage drop only, so several of its sizes are smaller than the ones here. Two are too small for the current itself: 4 AWG for 100 A at 5 ft and 2 AWG for 150 A at 5 ft. This page gives 1 AWG and 3/0 AWG for those runs.</p>
+</div>
+
+<h2>Calculate another run</h2>
+<pre>pip install gridwright
+gridwright wire --watts 600 --voltage 12 --length 10 --max-drop 0.03 --cable-run bundled</pre>
+<p>In a browser, use the <a href="https://gridwright.com/calculators/power/wire-gauge">wire gauge calculator</a>. The <a href="https://github.com/TaroSchenker/gridwright-python#readme">library documentation</a> covers battery, inverter, solar and generator sizing.</p>
+
+<h2>Limits</h2>
+<p>These are planning estimates. They do not replace the electrical code that applies to you, the wire and terminal manufacturers&rsquo; ratings, or a licensed electrician. Published by GridWright (Known by One, LLC) under the MIT License.</p>
+</main>
+</body>
+</html>

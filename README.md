@@ -17,7 +17,7 @@ Zero-dependency pure-Python library and CLI for off-grid solar, battery bank, in
 ## Installation
 
 ```bash
-pip install gridwright
+pip install git+https://github.com/TaroSchenker/gridwright-python
 ```
 
 Or run directly from source with zero dependencies:
@@ -95,6 +95,7 @@ gridwright vdrop --length 25 --gauge 10 --current 20 --voltage 12 --material cop
 
 ## Interactive Web Calculators & Guides
 
+- [12V DC wire gauge chart, formula and printable PDF](https://taroschenker.github.io/gridwright-python/)
 - [GridWright Calculators](https://gridwright.com/calculators)
 - [Complete Off-Grid Solar Guide](https://gridwright.com/guides/complete-off-grid-solar-guide)
 - [Battery Bank Sizing Calculator](https://gridwright.com/calculators/solar/battery-bank-sizing) & [Battery Bank Sizing Guide](https://gridwright.com/guides/battery-bank-sizing-guide)
